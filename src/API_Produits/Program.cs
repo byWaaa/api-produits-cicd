@@ -9,7 +9,7 @@ var app = builder.Build();
 app.MapGet("/", () => Results.Ok(new
 {
     application = "API Produits",
-    message = "L'API est opérationnelle."
+    message = "L'API est opérationnelle. V2"
 }));
 
 app.MapGet("/api/produits", (ProduitRepository repository) =>
