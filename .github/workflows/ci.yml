@@ -72,4 +72,4 @@ jobs:
 
       # start the new container
       - name: Start new container
-        run: docker run -d --name api-produits -p 8080:8080 --restart unless-stopped ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:1.0.${{ github.run_number }}
+        run: docker run -d --name api-produits -p 80:8080 --restart unless-stopped ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:1.0.${{ github.run_number }}
