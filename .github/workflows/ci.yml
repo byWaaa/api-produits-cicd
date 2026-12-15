@@ -56,3 +56,20 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:1.0.${{ github.run_number }}
+    # deploy the new image on the ubuntu server (self-hosted runner)
+  deploy:
+    needs: docker-publish
+    if: github.event_name == 'push'
+    runs-on: self-hosted
+    steps:
+      # download the image that was just published
+      - name: Pull new image
+        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:1.0.${{ github.run_number }}
+
+      # remove the old container (no error if it does not exist yet)
+      - name: Remove old container
+        run: docker rm -f api-produits || true
+
+      # start the new container
+      - name: Start new container
+        run: docker run -d --name api-produits -p 8080:8080 --restart unless-stopped ${{ secrets.DOCKERHUB_USERNAME }}/api-produits:1.0.${{ github.run_number }}
